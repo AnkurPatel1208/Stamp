@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c984390377bd4a2eab1b039994dedb4, type: 3}
+  m_Name: DefaultPalette
+  m_EditorClassIdentifier: Assembly-CSharp::StampGame.Core.PaletteData
+  emptyCellColor: {r: 0.92, g: 0.93, b: 0.95, a: 1}
+  symbolTint: {r: 1, g: 1, b: 1, a: 0.94}
+  inks:
+  - name: Coral Red
+    color: {r: 0.93, g: 0.29, b: 0.31, a: 1}
+    symbolType: 0
+    customSprite: {fileID: 21300000, guid: 2bb1fef3f113a48e5b1673f5dad6e206, type: 3}
+  - name: Cobalt Blue
+    color: {r: 0.2, g: 0.49, b: 0.93, a: 1}
+    symbolType: 1
+    customSprite: {fileID: 21300000, guid: dfc3f24a064fc4616bf45e2c27fed086, type: 3}
+  - name: Amber Yellow
+    color: {r: 0.96, g: 0.74, b: 0.16, a: 1}
+    symbolType: 2
+    customSprite: {fileID: 21300000, guid: 1439cd7b8bdca4a3f9f4c1b5f7306f9b, type: 3}
+  - name: Mint Green
+    color: {r: 0.18, g: 0.75, b: 0.49, a: 1}
+    symbolType: 3
+    customSprite: {fileID: 21300000, guid: 842f322c15653431aa30073b79cae179, type: 3}
+  - name: Plum Purple
+    color: {r: 0.58, g: 0.33, b: 0.87, a: 1}
+    symbolType: 4
+    customSprite: {fileID: 21300000, guid: 92b71f04cfaf44d2692bddaf7a4c8994, type: 3}
+  - name: Tangerine
+    color: {r: 0.97, g: 0.49, b: 0.16, a: 1}
+    symbolType: 5
+    customSprite: {fileID: 21300000, guid: 1299b462620da492dacb3f0b913ab546, type: 3}
