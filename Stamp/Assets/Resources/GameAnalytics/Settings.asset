@@ -12,20 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f78192cec1344d83a177ac5e6139ab3, type: 3}
   m_Name: Settings
   m_EditorClassIdentifier: Assembly-CSharp::GameAnalyticsSDK.Setup.Settings
-  gameKey: []
-  secretKey: []
-  Build: []
-  SelectedPlatformOrganization: []
-  SelectedPlatformStudio: []
-  SelectedPlatformGame: []
-  SelectedPlatformGameID: 
-  SelectedOrganization: 
-  SelectedStudio: 
-  SelectedGame: 
+  gameKey:
+  - a71d77e74cfaa4a71d6660d7ea404b39
+  secretKey:
+  - 16441cafb4140a9127cbe8818ca85ddd23ef65ea
+  Build:
+  - 0.1
+  SelectedPlatformOrganization:
+  - 
+  SelectedPlatformStudio:
+  - 
+  SelectedPlatformGame:
+  - 
+  SelectedPlatformGameID: ffffffff
+  SelectedOrganization: 00000000
+  SelectedStudio: 00000000
+  SelectedGame: 00000000
   NewVersion: 
   Changes: 
-  StudioName: 
-  GameName: 
+  StudioName: Achyuta Labs
+  GameName: Stamp
   EmailGA: 
   InfoLogEditor: 1
   InfoLogBuild: 1
@@ -37,9 +43,9 @@ MonoBehaviour:
   ResourceItemTypes: []
   ResourceCurrencies: []
   LastCreatedGamePlatform: 0
-  Platforms: 
+  Platforms: 0b000000
   UsePlayerSettingsBuildNumber: 0
-  BuildNumberAutoDetect: 
+  BuildNumberAutoDetect: 01
   SubmitErrors: 1
   NativeErrorReporting: 0
   MaxErrorCount: 10
