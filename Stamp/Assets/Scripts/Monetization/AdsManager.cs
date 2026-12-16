@@ -4,7 +4,6 @@ using GameAnalyticsSDK;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
 using StampGame.Audio;
-using StampGame.Core;
 using UnityEngine;
 
 namespace StampGame.Monetization
@@ -74,8 +73,7 @@ namespace StampGame.Monetization
                 MobileAdsEventExecutor.ExecuteInUpdate(() =>
                 {
                     _isInitialized = true;
-                    if (!SaveManager.AreAdsRemoved())
-                        LoadInterstitial();
+                    LoadInterstitial();
                     LoadRewarded();
                 });
             });
@@ -83,9 +81,6 @@ namespace StampGame.Monetization
 
         public bool ShouldShowInterstitialForCompletedLevel(int completedLevel)
         {
-            if (SaveManager.AreAdsRemoved())
-                return false;
-
             return completedLevel > 0 && (completedLevel % interstitialEveryNLevels == 0);
         }
 
@@ -100,7 +95,7 @@ namespace StampGame.Monetization
 
         public void LoadInterstitial()
         {
-            if (!_isInitialized || _isLoadingInterstitial || SaveManager.AreAdsRemoved())
+            if (!_isInitialized || _isLoadingInterstitial)
                 return;
 
             string unitId = GetInterstitialUnitId();
@@ -178,12 +173,6 @@ namespace StampGame.Monetization
 
         public void ShowInterstitial(Action onClosed)
         {
-            if (SaveManager.AreAdsRemoved())
-            {
-                onClosed?.Invoke();
-                return;
-            }
-
             if (_isShowingAd)
             {
                 onClosed?.Invoke();

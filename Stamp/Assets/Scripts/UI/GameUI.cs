@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using StampGame.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,14 +15,13 @@ namespace StampGame.UI
         [SerializeField] private CanvasGroup gameplayCanvasGroup;
 
         [Header("HUD")]
-        [SerializeField] private Text levelText;
+        [SerializeField] private TMP_Text levelText;
         [SerializeField] private Button homeButton;
         [SerializeField] private Button soundButton;
-        [SerializeField] private Text soundButtonText;
+        [SerializeField] private TMP_Text soundButtonText;
         [SerializeField] private Image soundIconImage;
         [SerializeField] private Sprite soundOnSprite;
         [SerializeField] private Sprite soundOffSprite;
-        [SerializeField] private Button removeAdsButton;
 
         [Header("Stamp Tray")]
         [SerializeField] private Transform stampTrayContainer;
@@ -51,7 +51,6 @@ namespace StampGame.UI
         public event Action OnHintRequested;
         public event Action OnNextLevelRequested;
         public event Action OnSoundToggleRequested;
-        public event Action OnRemoveAdsRequested;
 
         private void Awake()
         {
@@ -72,9 +71,6 @@ namespace StampGame.UI
 
             if (soundButton != null)
                 soundButton.onClick.AddListener(() => OnSoundToggleRequested?.Invoke());
-
-            if (removeAdsButton != null)
-                removeAdsButton.onClick.AddListener(() => OnRemoveAdsRequested?.Invoke());
         }
 
         public void ShowGameplay(bool show, bool animate = true)
@@ -128,12 +124,6 @@ namespace StampGame.UI
                 if (targetSprite != null)
                     soundIconImage.sprite = targetSprite;
             }
-        }
-
-        public void SetAdsRemoved(bool adsRemoved)
-        {
-            if (removeAdsButton != null)
-                removeAdsButton.gameObject.SetActive(!adsRemoved);
         }
 
         public void SetHintAvailable(bool available)

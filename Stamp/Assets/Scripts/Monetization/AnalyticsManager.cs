@@ -6,8 +6,6 @@ namespace StampGame.Monetization
     public class AnalyticsManager : MonoBehaviour
     {
         private const string AdSdkName = "admob";
-        private const string IapItemType = "NonConsumable";
-        private const string IapCartType = "Shop";
 
         [Header("Settings")]
         [SerializeField] private bool initializeInEditor = false;
@@ -110,20 +108,6 @@ namespace StampGame.Monetization
                 return;
 
             GameAnalytics.NewAdEvent(GAAdAction.FailedShow, adType, AdSdkName, placement, reason);
-        }
-
-        public void TrackRemoveAdsPurchased(string currency, int amountInCents, string productId)
-        {
-            string safeCurrency = string.IsNullOrWhiteSpace(currency) ? "USD" : currency.Trim().ToUpperInvariant();
-            int safeAmount = Mathf.Max(0, amountInCents);
-            string safeItemId = string.IsNullOrWhiteSpace(productId) ? "com.stamp.removeads" : productId.Trim();
-
-            LogEditor($"Business Event: {safeCurrency} {safeAmount}c | {IapItemType} | {safeItemId}");
-
-            if (!GameAnalytics.Initialized)
-                return;
-
-            GameAnalytics.NewBusinessEvent(safeCurrency, safeAmount, IapItemType, safeItemId, IapCartType);
         }
 
         private static string FormatLevelId(int levelNumber)

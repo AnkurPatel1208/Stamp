@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using StampGame.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,15 +18,14 @@ namespace StampGame.UI
         [SerializeField] private GridCellView[] emblemCells;
 
         [Header("Labels & Buttons")]
-        [SerializeField] private Text levelBadgeText;
+        [SerializeField] private TMP_Text levelBadgeText;
         [SerializeField] private Button playButton;
-        [SerializeField] private Text playButtonText;
+        [SerializeField] private TMP_Text playButtonText;
         [SerializeField] private Button soundButton;
-        [SerializeField] private Text soundButtonText;
+        [SerializeField] private TMP_Text soundButtonText;
         [SerializeField] private Image soundIconImage;
         [SerializeField] private Sprite soundOnSprite;
         [SerializeField] private Sprite soundOffSprite;
-        [SerializeField] private Button removeAdsButton;
 
         private Coroutine _transitionCoroutine;
         private Coroutine _pulseCoroutine;
@@ -35,7 +35,6 @@ namespace StampGame.UI
 
         public event Action OnPlayClicked;
         public event Action OnSoundToggleClicked;
-        public event Action OnRemoveAdsClicked;
 
         private void Awake()
         {
@@ -44,9 +43,6 @@ namespace StampGame.UI
 
             if (soundButton != null)
                 soundButton.onClick.AddListener(() => OnSoundToggleClicked?.Invoke());
-
-            if (removeAdsButton != null)
-                removeAdsButton.onClick.AddListener(() => OnRemoveAdsClicked?.Invoke());
 
             if (floatingDecor != null && floatingDecor.Length > 0)
             {
@@ -59,7 +55,7 @@ namespace StampGame.UI
             }
         }
 
-        public void Show(int currentLevel, bool isMuted, bool adsRemoved, PaletteData palette, bool animate = true)
+        public void Show(int currentLevel, bool isMuted, PaletteData palette, bool animate = true)
         {
             gameObject.SetActive(true);
 
@@ -69,7 +65,7 @@ namespace StampGame.UI
             if (playButtonText != null)
                 playButtonText.text = currentLevel > 1 ? "CONTINUE" : "PLAY";
 
-            UpdateAudioAndAds(isMuted, adsRemoved);
+            UpdateAudio(isMuted);
             RenderEmblem(palette);
 
             if (_transitionCoroutine != null) StopCoroutine(_transitionCoroutine);
@@ -120,7 +116,7 @@ namespace StampGame.UI
             }
         }
 
-        public void UpdateAudioAndAds(bool isMuted, bool adsRemoved)
+        public void UpdateAudio(bool isMuted)
         {
             if (soundButtonText != null)
                 soundButtonText.text = isMuted ? "OFF" : "SOUND";
@@ -131,9 +127,6 @@ namespace StampGame.UI
                 if (targetSprite != null)
                     soundIconImage.sprite = targetSprite;
             }
-
-            if (removeAdsButton != null)
-                removeAdsButton.gameObject.SetActive(!adsRemoved);
         }
 
         private void RenderEmblem(PaletteData palette)

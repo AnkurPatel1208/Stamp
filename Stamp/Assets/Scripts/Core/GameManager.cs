@@ -26,7 +26,6 @@ namespace StampGame.Core
         [SerializeField] private GameUI gameUI;
         [SerializeField] private SoundManager soundManager;
         [SerializeField] private AdsManager adsManager;
-        [SerializeField] private IAPManager iapManager;
         [SerializeField] private AnalyticsManager analyticsManager;
 
         private int _currentLevelNumber = 1;
@@ -44,7 +43,6 @@ namespace StampGame.Core
             {
                 homeScreen.OnPlayClicked += StartGameFromHome;
                 homeScreen.OnSoundToggleClicked += ToggleSound;
-                homeScreen.OnRemoveAdsClicked += RequestRemoveAds;
             }
 
             if (gameUI != null)
@@ -55,11 +53,7 @@ namespace StampGame.Core
                 gameUI.OnHintRequested += RequestHint;
                 gameUI.OnNextLevelRequested += NextLevel;
                 gameUI.OnSoundToggleRequested += ToggleSound;
-                gameUI.OnRemoveAdsRequested += RequestRemoveAds;
             }
-
-            if (iapManager != null)
-                iapManager.OnAdsRemovedChanged += HandleAdsRemovedChanged;
         }
 
         private void OnDisable()
@@ -68,7 +62,6 @@ namespace StampGame.Core
             {
                 homeScreen.OnPlayClicked -= StartGameFromHome;
                 homeScreen.OnSoundToggleClicked -= ToggleSound;
-                homeScreen.OnRemoveAdsClicked -= RequestRemoveAds;
             }
 
             if (gameUI != null)
@@ -79,11 +72,7 @@ namespace StampGame.Core
                 gameUI.OnHintRequested -= RequestHint;
                 gameUI.OnNextLevelRequested -= NextLevel;
                 gameUI.OnSoundToggleRequested -= ToggleSound;
-                gameUI.OnRemoveAdsRequested -= RequestRemoveAds;
             }
-
-            if (iapManager != null)
-                iapManager.OnAdsRemovedChanged -= HandleAdsRemovedChanged;
         }
 
         private void Start()
@@ -101,14 +90,13 @@ namespace StampGame.Core
             if (soundManager != null) soundManager.SetMuted(muted);
             StampHaptics.SyncFromSave();
             gameUI.SetSoundMuted(muted);
-            gameUI.SetAdsRemoved(SaveManager.AreAdsRemoved());
 
             _currentLevelNumber = SaveManager.GetCurrentLevel();
 
             if (homeScreen != null)
             {
                 gameUI.ShowGameplay(false, false);
-                homeScreen.Show(_currentLevelNumber, muted, SaveManager.AreAdsRemoved(), palette, true);
+                homeScreen.Show(_currentLevelNumber, muted, palette, true);
             }
             else
             {
@@ -143,7 +131,6 @@ namespace StampGame.Core
                 homeScreen.Show(
                     SaveManager.GetCurrentLevel(),
                     SaveManager.IsSoundMuted(),
-                    SaveManager.AreAdsRemoved(),
                     palette,
                     true);
             }
@@ -301,35 +288,14 @@ namespace StampGame.Core
             if (soundManager != null) soundManager.SetMuted(newMuted);
             gameUI.SetSoundMuted(newMuted);
             if (homeScreen != null)
-                homeScreen.UpdateAudioAndAds(newMuted, SaveManager.AreAdsRemoved());
+                homeScreen.UpdateAudio(newMuted);
         }
 
-        public void RequestRemoveAds()
-        {
-            if (iapManager != null)
-                iapManager.PurchaseRemoveAds();
-        }
-
-        private void HandleAdsRemovedChanged(bool adsRemoved)
-        {
-            gameUI.SetAdsRemoved(adsRemoved);
-            if (homeScreen != null)
-                homeScreen.UpdateAudioAndAds(SaveManager.IsSoundMuted(), adsRemoved);
-        }
-
-        [ContextMenu("Reset Saved Progress (Keep IAP)")]
+        [ContextMenu("Reset Saved Progress")]
         private void ResetSavedProgressContext()
         {
             SaveManager.ResetProgress();
             Debug.Log("[Stamp] Saved progress reset to Level 1.");
-        }
-
-        [ContextMenu("Reset Remove Ads State (Testing)")]
-        private void ResetRemoveAdsContext()
-        {
-            SaveManager.SetAdsRemoved(false);
-            HandleAdsRemovedChanged(false);
-            Debug.Log("[Stamp] Remove Ads state reset for testing.");
         }
 
         private void RefreshUI()

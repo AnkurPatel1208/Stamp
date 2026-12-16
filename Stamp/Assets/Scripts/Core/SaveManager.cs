@@ -5,7 +5,6 @@ namespace StampGame.Core
     public static class SaveManager
     {
         private const string CurrentLevelKey = "Stamp_CurrentLevel";
-        private const string AdsRemovedKey = "Stamp_AdsRemoved";
         private const string SoundMutedKey = "Stamp_SoundMuted";
         private const string HapticsEnabledKey = "Stamp_HapticsEnabled";
 
@@ -17,17 +16,6 @@ namespace StampGame.Core
         public static void SetCurrentLevel(int level)
         {
             PlayerPrefs.SetInt(CurrentLevelKey, Mathf.Max(1, level));
-            PlayerPrefs.Save();
-        }
-
-        public static bool AreAdsRemoved()
-        {
-            return PlayerPrefs.GetInt(AdsRemovedKey, 0) == 1;
-        }
-
-        public static void SetAdsRemoved(bool removed)
-        {
-            PlayerPrefs.SetInt(AdsRemovedKey, removed ? 1 : 0);
             PlayerPrefs.Save();
         }
 
